@@ -109,7 +109,8 @@ def check_nixl_version(min_version: str) -> None:
         if Version(installed) < Version(min_version):
             raise RuntimeError(
                 f"NIXL >= {min_version} is required, but {dist}=={installed} "
-                "is installed"
+                "is installed. See the NIXL installation instructions: "
+                "https://github.com/ai-dynamo/nixl/blob/main/README.md"
             )
         return
 

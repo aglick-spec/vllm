@@ -767,8 +767,12 @@ class NixlBaseConnectorWorker:
     ):
         nixl_wrapper_cls = NixlWrapper
         if nixl_wrapper_cls is None:
-            logger.error("NIXL is not available")
-            raise RuntimeError("NIXL is not available")
+            msg = (
+                "NIXL is not available. See the NIXL installation instructions: "
+                "https://github.com/ai-dynamo/nixl/blob/main/README.md"
+            )
+            logger.error(msg)
+            raise RuntimeError(msg)
         # Descriptor lists are prepared in NIXL's strided (Nx5) form.
         check_nixl_version("1.5.0")
         logger.info("Initializing NIXL wrapper")
